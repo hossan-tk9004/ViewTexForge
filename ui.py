@@ -1,5 +1,6 @@
 import bpy
 
+from . import bl_info
 from .reference_preview import get_reference_image_icon
 
 
@@ -33,7 +34,7 @@ class VIEWTEXFORGE_PT_panel(bpy.types.Panel):
             or settings.texture_merge_is_running
         )
 
-        layout.label(text="Version 1.0.0")
+        layout.label(text="Version " + ".".join(map(str, bl_info["version"])))
         layout.separator()
 
         save = layout.box()

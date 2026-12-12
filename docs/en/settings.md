@@ -2,11 +2,15 @@
 
 [← Back to README](../../README_EN.md)
 
-This page describes the main settings shown in the public ViewTexForge v1.0 GUI.
+This page describes the main settings shown in the public ViewTexForge v1.0.1 GUI.
 
 > For a first run, it is recommended to try the [Quick Start](usage.md) with the default settings.
 
 ---
+
+## Remembered settings
+
+ViewTexForge automatically remembers edited settings, including Output Directory and Reference Image, in Blender's user configuration directory. Values already saved in a scene take precedence.
 
 ## Save
 
@@ -94,7 +98,7 @@ ViewTexForge automatically creates five Area Lights: Front / Back / Left / Right
 
 ## Camera
 
-The public v1.0 GUI uses Auto Cameras.
+The public v1.0.1 GUI uses Auto Cameras.
 
 ### Camera Layout
 
@@ -167,7 +171,7 @@ Outputs foreground Mask images for ComfyUI.
 
 > At least one of Clay / Normal / Depth / Mask must be enabled to run Capture.
 
-Texture Merge data such as `raw_depth` / `geometry_mask` / `camera` is generated separately as part of the Capture Contract.
+Texture Merge data such as `raw_depth` / `geometry_mask` / `camera` is generated separately as part of the Capture Contract. Raw Depth files are stored in `raw_depth/` and referenced by `images.depth_raw` in the camera JSON.
 
 ---
 
@@ -443,6 +447,8 @@ Max Surface Distance  : 0.002
 Min Source Weight     : 0.05
 Max Source Color Range: 0.18
 ```
+
+Max Surface Distance limits the surface path length as a fraction of the target bounding-box diagonal. With Debug Output enabled, `unobserved.png` marks unresolved texels and `filled_area.png` marks texels filled by Small Hole Fill.
 
 ### Merge Tuning
 

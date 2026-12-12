@@ -2,6 +2,10 @@
 
 [← README に戻る](../../README.md)
 
+## v1.0.1
+
+- GUI 設定の自動保存を追加し、小穴補完、対応カメラレイアウト、Capture 出力の説明を更新しました。
+
 ## v1.0 - Initial Public Release
 
 GitHub 公開向け初回リリース。

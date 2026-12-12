@@ -2,7 +2,8 @@
 
 **ViewTexForge** は、Blender 上の 3D モデルから複数視点の画像をキャプチャし、ComfyUI を利用した AI テクスチャ生成、生成画像の 3D モデルへの再投影・統合までを一連の流れで実行するための Blender アドオンです。
 
-> Release: **v1.0**  
+> Version: **v1.0.1**
+>
 > Target: **Blender 5.1.x**
 
 [English README](README_EN.md)
@@ -99,7 +100,7 @@ ViewTexForge から **Capture → ComfyUI → Texture Merge** を連続実行す
 
 ## Installation
 
-1. GitHub の **Releases** から ViewTexForge v1.0 の ZIP ファイルをダウンロードします。
+1. GitHub の **Releases** から ViewTexForge の ZIP ファイルをダウンロードします。
 2. ZIP は展開せず、そのまま Blender から指定します。
 3. Blender を起動します。
 4. `Edit > Preferences > Add-ons` を開きます。
@@ -224,13 +225,13 @@ Custom Nodes、モデルの入手先、VRAM要件、ワークフロー構造に�
 | 2 x 2 | 4 | **Recommended** | 処理負荷と各ビューの生成解像度のバランスが良い |
 | 3 x 3 | 9 | **Recommended** | より多方向から情報を取得可能 |
 
-現在の ViewTexForge v1.0 公開 GUI では、Auto Cameras として **4 Cameras / 9 Cameras** を使用します。
-
-ComfyUI ワークフロー側では他のグリッド構成も設計上扱えますが、Qwen での縦横比の安定性や各ビューへ割り当てられる生成解像度を考慮し、ViewTexForge v1.0 では 2 x 2 / 3 x 3 を公開設定としています。
+ViewTexForge の GUI で選べる Auto Cameras の構成は上の2つです。ワークフロー単体で使える構成は [ComfyUI ワークフロー README](docs/comfyui/README.md#2-supported-view-counts) を参照してください。
 
 ---
 
 ## Output
+
+Output Directory や Reference Image など、最後に編集した設定は Blender のユーザー設定フォルダに自動保存され、再起動後も引き継がれます。シーンに保存済みの値がある項目は、その値が優先されます。
 
 Capture を実行すると、Output Directory 以下に用途別のファイルが生成されます。
 
@@ -249,7 +250,7 @@ Capture を実行すると、Output Directory 以下に用途別のファイル�
 ```
 
 - `clay` / `depth` / `mask`: 主に ComfyUI 生成用
-- `depth_raw` / `geometry_mask` / `camera`: Texture Merge 用
+- `raw_depth` / `geometry_mask` / `camera`: Texture Merge 用
 - `generated`: ComfyUI 生成画像
 - `merged`: Texture Merge 結果
 - `capture.json`: Capture 全体のマニフェスト
@@ -284,6 +285,10 @@ Capture を実行すると、Output Directory 以下に用途別のファイル�
 ---
 
 ## Changelog
+
+### v1.0.1
+
+GUI 設定の自動保存を追加し、小穴補完、対応カメラレイアウト、Capture 出力の説明を更新しました。
 
 ### v1.0
 

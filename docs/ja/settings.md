@@ -2,11 +2,15 @@
 
 [← README に戻る](../../README.md)
 
-ViewTexForge v1.0 の公開 GUI に表示される主要設定を説明します。
+ViewTexForge v1.0.1 の公開 GUI に表示される主要設定を説明します。
 
 > 初めて使用する場合は、まず初期値のまま [Quick Start](usage.md) を試すことを推奨します。
 
 ---
+
+## 設定の保存
+
+Output Directory や Reference Image など、最後に編集した設定は Blender のユーザー設定フォルダに自動保存され、再起動後も引き継がれます。シーンに保存済みの値がある項目は、その値が優先されます。
 
 ## Save
 
@@ -94,7 +98,7 @@ ViewTexForge が Front / Back / Left / Right / Top の 5 Area Lights を自動�
 
 ## Camera
 
-v1.0 の公開 GUI では Auto Cameras を使用します。
+v1.0.1 の公開 GUI では Auto Cameras を使用します。
 
 ### Camera Layout
 
@@ -167,7 +171,7 @@ ComfyUI 用の foreground Mask を出力します。
 
 > Capture 実行には Clay / Normal / Depth / Mask のうち少なくとも1つを有効にする必要があります。
 
-Texture Merge 用の `depth_raw` / `geometry_mask` / `camera` データは Capture Contract として別途生成されます。
+Texture Merge 用の `raw_depth` / `geometry_mask` / `camera` データは Capture Contract として別途生成されます。Raw Depth は `raw_depth/` に格納され、カメラ JSON の `images.depth_raw` から参照されます。
 
 ---
 
@@ -447,6 +451,8 @@ Max Surface Distance  : 0.002
 Min Source Weight     : 0.05
 Max Source Color Range: 0.18
 ```
+
+Max Surface Distance は対象のバウンディングボックス対角長に対する表面経路長の上限です。補完できなかった texel は Debug Output の `unobserved.png`、補完した texel は `filled_area.png` に記録されます。
 
 ---
 

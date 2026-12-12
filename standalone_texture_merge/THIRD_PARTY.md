@@ -3,7 +3,6 @@
 `blender_geometry.py` adapts the RENDER dependency graph collector in
 `view_tex_forge/contract_capture.py` and the render invocation in
 `view_tex_forge/contract_raster.py`, from ViewTexForge v0.2.1.
-Inspected source: `D:/RD/BlenderAddons/ViewTexForge/view_tex_forge/`.
 The evaluator and handler lifecycle are retained. The adapter selects the
 requested UV layer and omits camera snapshots, UUID writes and geometry digests.
 It does not modify or require an installed ViewTexForge add-on.

@@ -2,7 +2,7 @@
 
 [← README に戻る](../../README.md)
 
-このページでは、ViewTexForge v1.0 の基本的な使い方を説明します。
+このページでは、ViewTexForge v1.0.1 の基本的な使い方を説明します。
 
 ---
 
@@ -39,6 +39,8 @@ ViewTexForge 上部の **Save > Output Directory** に出力先を指定しま�
 ```
 
 `//` は Blender ファイルからの相対パスです。
+
+Output Directory や Reference Image など、最後に編集した設定は Blender のユーザー設定フォルダに自動保存され、再起動後も引き継がれます。シーンに保存済みの値がある項目は、その値が優先されます。
 
 ---
 

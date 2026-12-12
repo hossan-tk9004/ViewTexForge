@@ -1,23 +1,24 @@
 # Standalone Texture Merge Core v1
 
 Blender 5.1.x / native Windows 用の決定論的Texture Merge Coreです。
-ViewTexForge v0.2.1のCamera JSON v2とRaw CAMERA_Zを読み、現在の
+ViewTexForgeのCamera JSON v2と `raw_depth/` のRaw CAMERA_Zを読み、現在の
 BlenderシーンのEVALUATED_RENDER GeometryへGenerated Colorを投影します。
 通常の成果物はObjectごとの`basecolor.png`だけです。
 
 ## 実行
 
 Blender同梱のPythonとNumPyを使用します。CoreにPillowや追加アドオンの
-インストールは不要です。CLIでは独立したBlenderプロセスで実行してください。
+インストールは不要です。CLIでは独立したBlenderプロセスを使い、
+ViewTexForgeのリポジトリ直下から実行してください。以下では `blender` にPATHが通っている前提です。
 
 ```powershell
-& 'C:/Program Files/Blender Foundation/Blender 5.1/blender.exe' `
-  --background 'D:/your/project/model.blend' `
+& blender `
+  --background '<project>/model.blend' `
   --python-exit-code 1 `
-  --python 'D:/RD/AITools/AstraBlender/standalone_texture_merge/run_texture_merge.py' `
-  -- --manifest 'D:/your/project/generated_manifest.json' `
-     --settings 'D:/your/project/merge_settings.json' `
-     --output 'D:/your/project/merged'
+  --python-expr "import runpy, sys; sys.path.insert(0, '.'); runpy.run_module('standalone_texture_merge.run_texture_merge', run_name='__main__')" `
+  -- --manifest '<project>/generated_manifest.json' `
+     --settings '<project>/merge_settings.json' `
+     --output '<project>/merged'
 ```
 
 `--scene SceneName`でシーンを明示できます。`--debug-output`で診断を有効に
@@ -134,8 +135,29 @@ triangle順序が同一なら実行順やカメラの寄与によって所有者
 SRGB_ENCODEDを標準とし、SCENE_LINEARではsRGB伝達関数で線形化してから平均し、
 出力時にsRGBへ戻します。いずれも出力PNGはsRGBで、AgX等のdisplay transformは通しません。
 
-PaddingはUV占有領域の**外側だけ**に4近傍で指定距離まで広げます。内部Hole Fillは
-行いません。UV islandは同じmesh edgeと一致する両端UVで接続判定します。
+### Small Hole Fill
+
+`surface_fill.py` の `fill_small_holes()` は、直接観測色を統合した後、Padding の前に
+`merge_core.py` から呼ばれます。同じUVアイランド内にある未観測texelを4近傍でたどり、
+同じ三角形またはメッシュ辺を共有する三角形に属するtexelをつなぎます。面積上限以下の
+連結領域について、近傍の直接観測texelが2個以上あり、色範囲と表面経路長の条件を
+満たす場合に周辺色で補完します。補完できなかったtexelは黒のまま残ります。
+
+CLIの既定値は `fill_mode="OFF"` です。有効にするには `fill_mode="SMALL_HOLES"` と
+`visibility_mode="STRICT"` を指定します。Blender GUIでは **Constrained** が既定です。
+
+| CLI 設定 | 既定値 | 判定 |
+|---|---:|---|
+| `fill_vertex_group` | 空文字 | 指定時は、評価済みメッシュで三角形の全頂点がグループ内にあり、各ウェイトが0.5以上の面に限定します。 |
+| `fill_max_hole_texels` | 8 | 連結領域の面積上限。設定範囲は1〜64 texelです。 |
+| `fill_max_surface_fraction` | 0.002 | 対象のワールド空間バウンディングボックス対角長に対する表面経路長の上限比です。 |
+| `fill_min_confidence` | 0.05 | 補完元texelの最大単一ビュー重みの下限です。 |
+| `fill_max_color_range` | 0.18 | 補完元のsRGB値で、各チャンネルの最大値と最小値の差に適用する上限です。 |
+
+### Padding
+
+Paddingは直接観測色をUV占有領域の**外側だけ**に4近傍で `padding_radius` texel
+（既定値16）まで広げます。UV islandは同じmesh edgeと一致する両端UVで接続判定します。
 競合時は最短grid距離 → 最小island ID → 最小source pixel indexで決定します。
 異なるislandの色は平均しません。直接観測とPaddingの判定は最後まで分離します。
 
@@ -148,6 +170,7 @@ PaddingはUV占有領域の**外側だけ**に4近傍で指定距離まで広げ
 | blender_geometry | ViewTexForgeと同じRENDER Geometry取得 |
 | uv_rasterizer | Geometry法線、UVラスタライズ、所有者とisland |
 | projection / merge_core | 保存Camera投影、Weight、色空間と統合 |
+| surface_fill | UVアイランド内の制約付き小穴補完 |
 | uv_padding | 外側Paddingのみ |
 | image_io / output_io | 数値を保持する画像入出力、任意Debug |
 
@@ -157,9 +180,13 @@ merged/
     basecolor.png
     debug/                    # debug_output=trueのときだけ生成
       direct_coverage.png     # 8bit二値、直接観測のみ
+      filled_area.png         # 8bit二値、小穴補完で埋めたtexel
+      unobserved.png          # 8bit二値、補完後も未解決のUV占有texel
       padding_area.png        # 8bit二値、外側Paddingのみ
       weight_sum.exr          # float32 R（G/Bも同値）、加工前の重み合計
+      confidence_max.exr      # float32、texelごとの最大単一ビュー重み
       dominant_view.npy       # uint32、0=直接観測なし、1以降はreportの対応表
+      candidate_count.npy     # uint16、Min Weight Sumを超えたビュー数
       merge_report.json       # texel数、view統計、方式・対応表
 ```
 
@@ -167,7 +194,8 @@ ObjectディレクトリはWindowsの禁止文字、予約名、大小文字の�
 IDの安全なprefixとSHA256を使います。Geometry Digestではありません。
 再実行時は同じbasecolorを上書きします。過去のDebugファイルは自動削除しないため、
 モード比較には別output directoryを使ってください。
-`filled_area.png`や必須reportは出力しません。
+`merge_report.json` の `fill_report` に面積・色差・距離などの補完判定の内訳を記録します。
+Small Hole Fillが無効な場合は `fill_report` が `null` になり、`filled_area.png` は空のマスクになります。
 
 メモリには対象1 Object分のUVラスタと全View画像を保持します。2048を標準にし、
 高解像度・多数Viewではメモリ使用量に応じて解像度を選んでください。タイル分割や
@@ -178,7 +206,7 @@ IDの安全なprefixとSHA256を使います。Geometry Digestではありませ
 純粋Python部分はNumPyとPillowのあるPythonで実行できます（Pillowはテストのみ）。
 
 ```text
-python -m unittest discover -s standalone_texture_merge/tests -p test_core.py -v
+python -m unittest discover -s standalone_texture_merge/tests -v
 ```
 
 Blender統合テストは独立したbackgroundプロセスでのみ実行します。
@@ -187,12 +215,16 @@ Blender統合テストは独立したbackgroundプロセスでのみ実行しま
 通常／Debug出力、失敗時の復元を確認します。
 
 ```powershell
-& 'C:/Program Files/Blender Foundation/Blender 5.1/blender.exe' `
+New-Item -ItemType Directory -Path diagnostics -Force | Out-Null
+& blender `
   --background --factory-startup --python-exit-code 1 `
-  --python 'D:/RD/AITools/AstraBlender/standalone_texture_merge/tests/blender_integration.py' `
-  -- 'D:/RD/BlenderAddons/ViewTexForge'
+  --python 'standalone_texture_merge/tests/blender_integration.py' `
+  -- '<directory containing the view_tex_forge package>'
 ```
 
 fixtureと検証結果は新規`diagnostics/texture_merge_core_*`に保存します。
+現在の統合テストは旧仕様のDebug出力一覧を照合するため、
+`filled_area.png` など現行の診断ファイルが生成されると、その照合で停止します。
+
 Registration、顔／眉／まつ毛／眼球／肌色等のRepair、Generative AI、完全Validator、
-内部Hole Fill、Perspectiveは実装対象に含めていません。
+Perspectiveは実装対象に含めていません。

@@ -2,7 +2,7 @@
 
 [← README に戻る](../../README.md)
 
-このページでは、ViewTexForge v1.0 を Blender に導入し、同梱 ComfyUI ワークフローを実行できる状態にするまでのセットアップを説明します。
+このページでは、ViewTexForge を Blender に導入し、同梱 ComfyUI ワークフローを実行できる状態にするまでのセットアップを説明します。
 
 ---
 
@@ -11,11 +11,11 @@
 ### Requirements
 
 - Blender 5.1.x
-- ViewTexForge v1.0 Release ZIP
+- ViewTexForge Release ZIP
 
 ### Install
 
-1. GitHub の **Releases** から ViewTexForge v1.0 の配布用 ZIP をダウンロードします。
+1. GitHub の **Releases** から ViewTexForge の配布用 ZIP をダウンロードします。
 2. ZIP は展開しません。
 3. Blender を起動します。
 4. `Edit > Preferences > Add-ons` を開きます。

@@ -2,7 +2,8 @@
 
 **ViewTexForge** is a Blender add-on for capturing multi-view images from 3D models, generating AI-assisted texture images through ComfyUI, and reprojecting and merging the generated results back onto the 3D model as a unified UV texture.
 
-> Release: **v1.0**  
+> Version: **v1.0.1**
+>
 > Target: **Blender 5.1.x**
 
 [日本語 README](README.md)
@@ -99,7 +100,7 @@ For details, see the [ComfyUI Workflow README](docs/comfyui/README_EN.md).
 
 ## Installation
 
-1. Download the ViewTexForge v1.0 ZIP from **GitHub Releases**.
+1. Download the ViewTexForge ZIP from **GitHub Releases**.
 2. Do not extract the ZIP.
 3. Launch Blender.
 4. Open `Edit > Preferences > Add-ons`.
@@ -224,13 +225,13 @@ See [Usage](docs/en/usage.md) for details.
 | 2 x 2 | 4 | **Recommended** | Good balance between processing cost and generation resolution per view |
 | 3 x 3 | 9 | **Recommended** | Provides broader directional coverage |
 
-The public ViewTexForge v1.0 GUI supports **4 Cameras / 9 Cameras** for Auto Cameras.
-
-The ComfyUI workflow can internally handle other grid configurations, but ViewTexForge v1.0 exposes only 2 x 2 and 3 x 3 because they provide more reliable aspect-ratio behavior in Qwen and better per-view generation resolution.
+The ViewTexForge GUI offers the two Auto Cameras layouts listed above. See the [ComfyUI workflow README](docs/comfyui/README_EN.md#2-supported-view-counts) for layouts available when running the workflow directly in ComfyUI.
 
 ---
 
 ## Output
+
+ViewTexForge automatically remembers edited settings, including Output Directory and Reference Image, in Blender's user configuration directory. Values already saved in a scene take precedence.
 
 Running Capture creates purpose-specific files under the Output Directory.
 
@@ -284,6 +285,10 @@ If you encounter a problem, see the symptom-based checks and solutions here:
 ---
 
 ## Changelog
+
+### v1.0.1
+
+Added automatic saving of GUI settings and updated the documentation for small-hole filling, camera layouts, and Capture output.
 
 ### v1.0
 

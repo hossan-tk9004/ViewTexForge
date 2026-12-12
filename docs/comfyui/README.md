@@ -112,7 +112,7 @@ Qwen には以下の情報を同時に与えます。
 - Depth ControlNet
 - Canny ControlNet
 - Inpaint ControlNet
-- Geometry Mask
+- Mask（`mask/`）
 
 これにより、単純な Image-to-Image よりも、**元の3D形状・輪郭・奥行き関係を維持したテクスチャ生成**を狙っています。
 
@@ -132,7 +132,9 @@ Negative Prompt は現在ほぼ空です。
 
 入力された Clay 画像の枚数をもとに、複数ビューを1枚のグリッド画像へまとめて Qwen に渡します。
 
-本ワークフローでは、**2 x 2、3 x 3、4 x 4 などの正方グリッドを基本形として想定**しています。
+ViewTexForge v1.0.1 の Blender GUI では、Auto Cameras の Camera Layout として **2 x 2（4ビュー）** と **3 x 3（9ビュー）** を選べます。以下は、ComfyUI で同梱 JSON を単体実行する場合のグリッド仕様です。
+
+単体ワークフローは **2 x 2、3 x 3、4 x 4 などの正方グリッド**に対応します。6・12ビューには列数を指定する専用の分岐があります。
 
 特に推奨する構成は以下です。
 
@@ -241,7 +243,7 @@ https://github.com/ltdrdata/ComfyUI-Impact-Pack
 
 ## ComfyUI Essentials
 
-Geometry Mask から白領域などを抽出するために使用します。
+`mask/` の画像から白領域などを抽出するために使用します。
 
 使用ノード:
 
@@ -384,16 +386,16 @@ Missing Node が残る場合は ComfyUI Manager の **Install Missing Custom Nod
 ```text
 <output root>/
 ├─ clay/
-│  ├─ view_000.png
-│  ├─ view_001.png
+│  ├─ view_0001.png
+│  ├─ view_0002.png
 │  └─ ...
 ├─ depth/
-│  ├─ view_000.png
-│  ├─ view_001.png
+│  ├─ view_0001.png
+│  ├─ view_0002.png
 │  └─ ...
 ├─ mask/
-│  ├─ view_000.png
-│  ├─ view_001.png
+│  ├─ view_0001.png
+│  ├─ view_0002.png
 │  └─ ...
 └─ generated/
 ```
@@ -453,10 +455,12 @@ Mask  → ImageGrid
 カメラ枚数から処理解像度を切り替えています。
 
 ```text
-4 views  → 1024 x 1024
-6 views  → 1248 x 832
-12 views → 1152 x 864
+4 / 9 views → 1024 x 1024
+6 views     → 1248 x 832
+12 views    → 1152 x 864
 ```
+
+6・12ビュー以外は 1024 x 1024 の分岐を使います。Blender の Qwen Preset は Capture 画像のサイズを指定します。
 
 すべて Bicubic でリサイズされます。
 
@@ -523,7 +527,7 @@ threshold B = 0.15
 
 目的:
 
-- Geometry Mask を利用した生成対象領域の制御
+- `mask/` の画像を利用した生成対象領域の制御
 - 背景や非対象領域への不要な生成を抑える
 
 ---
@@ -796,9 +800,9 @@ Clay / Depth / Mask の並び順は完全に一致させてください。
 たとえば、
 
 ```text
-clay/view_000.png
-depth/view_000.png
-mask/view_000.png
+clay/view_0001.png
+depth/view_0001.png
+mask/view_0001.png
 ```
 
 がすべて同じカメラである必要があります。
@@ -807,20 +811,7 @@ mask/view_000.png
 
 ## Number of Images
 
-現在は主に以下を想定しています。
-
-```text
-4 views
-6 views
-12 views
-```
-
-View 数を追加する場合は、以下も追加・変更する必要があります。
-
-- Grid columns
-- Grid rows
-- Qwen processing resolution
-- Output split size
+各入力フォルダの画像枚数は揃えてください。GUI の選択肢と単体ワークフローの構成は [Supported View Counts](#2-supported-view-counts) を参照してください。
 
 ---
 
