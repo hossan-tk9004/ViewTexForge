@@ -133,7 +133,7 @@ ViewTexForge は同梱された ComfyUI API Workflow の必要ノードを **ノ
 
 必要な契約ノードが欠けている、重複している、または想定したノード型と異なる場合、Workflow Validation Error になります。
 
-通常の v1.0 利用では同梱 Workflow をそのまま使用してください。
+通常の v1.0.1 利用では同梱 Workflow をそのまま使用してください。
 
 詳細なエラーは Blender の **System Console** に表示されます。
 
@@ -212,9 +212,9 @@ ViewTexForge が生成したフォルダをそのまま使用し、手動でフ�
 
 ### 4 / 9 Cameras 以外を使いたい
 
-ViewTexForge v1.0 の公開 GUI では **2 x 2（4 Cameras）** と **3 x 3（9 Cameras）** をサポート対象としています。
+ViewTexForge v1.0.1 の公開 GUI では **2 x 2（4 Cameras）** と **3 x 3（9 Cameras）** をサポート対象としています。
 
-同梱 ComfyUI Workflow 自体には他の View 数に関する処理が含まれる場合がありますが、ViewTexForge v1.0 では公開設定として扱いません。
+ワークフロー単体の追加構成は [ComfyUI ワークフロー README](../comfyui/README.md#2-supported-view-counts) を参照してください。
 
 ---
 

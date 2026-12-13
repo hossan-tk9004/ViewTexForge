@@ -2,7 +2,7 @@
 
 [← Back to README](../../README_EN.md)
 
-This page explains how to install ViewTexForge v1.0 in Blender and prepare the bundled ComfyUI workflow for use.
+This page explains how to install ViewTexForge in Blender and prepare the bundled ComfyUI workflow for use.
 
 ---
 
@@ -11,11 +11,11 @@ This page explains how to install ViewTexForge v1.0 in Blender and prepare the b
 ### Requirements
 
 - Blender 5.1.x
-- ViewTexForge v1.0 Release ZIP
+- ViewTexForge Release ZIP
 
 ### Install
 
-1. Download the ViewTexForge v1.0 ZIP from **GitHub Releases**.
+1. Download the ViewTexForge ZIP from **GitHub Releases**.
 2. Do not extract the ZIP.
 3. Launch Blender.
 4. Open `Edit > Preferences > Add-ons`.

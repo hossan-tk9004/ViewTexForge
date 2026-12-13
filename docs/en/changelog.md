@@ -2,6 +2,10 @@
 
 [← Back to README](../../README_EN.md)
 
+## v1.0.1
+
+- Added automatic saving of GUI settings and updated the documentation for small-hole filling, camera layouts, and Capture output.
+
 ## v1.0 - Initial Public Release
 
 Initial release for GitHub.

@@ -2,7 +2,7 @@
 
 [← Back to README](../../README_EN.md)
 
-This page explains the basic usage of ViewTexForge v1.0.
+This page explains the basic usage of ViewTexForge v1.0.1.
 
 ---
 
@@ -35,6 +35,8 @@ Default:
 ```
 
 `//` is a Blender-relative path based on the current `.blend` file.
+
+ViewTexForge automatically remembers edited settings, including Output Directory and Reference Image, in Blender's user configuration directory. Values already saved in a scene take precedence.
 
 ### 4. Capture Settings
 

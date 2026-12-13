@@ -135,7 +135,7 @@ ViewTexForge detects required nodes in the bundled ComfyUI API Workflow by **`_m
 
 Workflow Validation Error occurs if a required contract node is missing, duplicated, or has an unexpected node type.
 
-For normal v1.0 use, use the bundled workflow without modifying its contract nodes.
+For normal v1.0.1 use, use the bundled workflow without modifying its contract nodes.
 
 Detailed errors are shown in Blender's **System Console**.
 
@@ -214,9 +214,9 @@ Check:
 
 ### I want to use a camera count other than 4 / 9
 
-The public ViewTexForge v1.0 GUI supports **2 x 2 (4 Cameras)** and **3 x 3 (9 Cameras)**.
+The public ViewTexForge v1.0.1 GUI supports **2 x 2 (4 Cameras)** and **3 x 3 (9 Cameras)**.
 
-The bundled ComfyUI workflow may contain internal handling for other view counts, but they are not exposed as public ViewTexForge v1.0 settings.
+See [ComfyUI Workflow README](../comfyui/README_EN.md#2-supported-view-counts) for the additional layouts available when running the JSON directly in ComfyUI.
 
 ---
 

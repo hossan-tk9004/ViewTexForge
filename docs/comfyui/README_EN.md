@@ -112,7 +112,7 @@ Qwen receives the following information at the same time:
 - Depth ControlNet
 - Canny ControlNet
 - Inpaint ControlNet
-- Geometry Mask
+- Mask
 
 Compared with a simple Image-to-Image workflow, this is intended to **preserve the original 3D shape, silhouette, and depth relationships more reliably during texture generation**.
 
@@ -132,7 +132,9 @@ The Negative Prompt is currently almost empty.
 
 The Clay image count is used to combine the multi-view images into a single grid before passing them to Qwen.
 
-This workflow is primarily designed around **square grids such as 2 x 2, 3 x 3, and 4 x 4**.
+The Blender GUI in ViewTexForge v1.0.1 offers **2 x 2 (4 views)** and **3 x 3 (9 views)** under Auto Cameras → Camera Layout. The grid options below apply when running the bundled JSON directly in ComfyUI.
+
+The standalone workflow handles **square grids such as 2 x 2, 3 x 3, and 4 x 4**. It sets the column count explicitly for 6 and 12 views.
 
 The recommended configurations are:
 
@@ -243,7 +245,7 @@ https://github.com/ltdrdata/ComfyUI-Impact-Pack
 
 ## ComfyUI Essentials
 
-Used to extract white regions and related masks from the Geometry Mask.
+Used to extract white regions and related masks from the images in `mask/`.
 
 Node used:
 
@@ -386,16 +388,16 @@ This workflow is designed to receive the following folders from ViewTexForge:
 ```text
 <output root>/
 ├─ clay/
-│  ├─ view_000.png
-│  ├─ view_001.png
+│  ├─ view_0001.png
+│  ├─ view_0002.png
 │  └─ ...
 ├─ depth/
-│  ├─ view_000.png
-│  ├─ view_001.png
+│  ├─ view_0001.png
+│  ├─ view_0002.png
 │  └─ ...
 ├─ mask/
-│  ├─ view_000.png
-│  ├─ view_001.png
+│  ├─ view_0001.png
+│  ├─ view_0002.png
 │  └─ ...
 └─ generated/
 ```
@@ -453,10 +455,12 @@ This correspondence is important for maintaining consistency across the Depth / 
 The processing resolution is switched based on the number of cameras.
 
 ```text
-4 views  → 1024 x 1024
-6 views  → 1248 x 832
-12 views → 1152 x 864
+4 / 9 views → 1024 x 1024
+6 views     → 1248 x 832
+12 views    → 1152 x 864
 ```
+
+The 1024 x 1024 branch applies to all counts other than 6 and 12. The Qwen Preset in Blender sets the size of the Capture images.
 
 All images are resized using Bicubic interpolation.
 
@@ -523,7 +527,7 @@ threshold B = 0.15
 
 Purpose:
 
-- Control the generation area using the Geometry Mask
+- Control the generation area using the images in `mask/`
 - Reduce unwanted generation in the background and outside the target area
 
 ---
@@ -794,9 +798,9 @@ The order of Clay / Depth / Mask images must match exactly.
 For example:
 
 ```text
-clay/view_000.png
-depth/view_000.png
-mask/view_000.png
+clay/view_0001.png
+depth/view_0001.png
+mask/view_0001.png
 ```
 
 must all correspond to the same camera.
@@ -805,32 +809,7 @@ must all correspond to the same camera.
 
 ## Number of Images
 
-The recommended configurations are:
-
-```text
-4 views  → 2 x 2
-9 views  → 3 x 3
-```
-
-The following are supported but not recommended:
-
-```text
-6 views  → 3 x 2
-12 views → 4 x 3
-```
-
-And:
-
-```text
-16 views or more → not recommended
-```
-
-If additional view-count configurations are added, the following may also need to be updated:
-
-- Grid columns
-- Grid rows
-- Qwen processing resolution
-- Output split size
+Use the same image count in each input folder. See [Supported View Counts](#2-supported-view-counts) for the Blender GUI and standalone workflow layouts.
 
 ---
 

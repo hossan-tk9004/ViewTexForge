@@ -4,9 +4,11 @@ import os
 
 import bpy
 
+from . import bl_info
+
 SCHEMA_VERSION = "2.0.0"
 INPUT_CONTRACT = "STANDALONE_TEXTURE_MERGE_V1"
-PRODUCER_VERSION = "1.0.0"
+PRODUCER_VERSION = ".".join(map(str, bl_info["version"]))
 CAPTURE_MANIFEST_VERSION = "1.0.0"
 
 
